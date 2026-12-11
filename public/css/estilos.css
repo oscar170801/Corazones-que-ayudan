@@ -1,0 +1,164 @@
+:root {
+    --verde: #1f6f50;
+    --verde-oscuro: #14513a;
+    --rojo: #b3262e;
+    --crema: #faf6ee;
+    --gris: #5b5b5b;
+    --borde: #e3dccb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--crema);
+    color: #2b2b2b;
+    line-height: 1.5;
+}
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    background: var(--verde);
+    color: #fff;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.encabezado .logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: #fff;
+    text-decoration: none;
+}
+
+.menu { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.menu a, .menu button {
+    color: #fff;
+    background: transparent;
+    border: 0;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.menu a:hover, .menu button:hover { background: var(--verde-oscuro); }
+
+/* ---------- Contenido ---------- */
+.contenido { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+h2 { color: var(--verde-oscuro); margin-top: 0; }
+h3 { color: var(--verde-oscuro); }
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+
+.portada {
+    background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+    color: #fff;
+    border-radius: 10px;
+    padding: 40px 24px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.portada h2 { color: #fff; font-size: 2rem; margin-bottom: 8px; }
+
+/* ---------- Formularios ---------- */
+label { display: block; margin-top: 14px; font-weight: 600; color: var(--gris); }
+
+input[type=text], input[type=number], input[type=password], select, textarea {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+    padding: 9px 10px;
+    border: 1px solid #c9c2b0;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--verde);
+    border-color: var(--verde);
+}
+
+.fila { display: flex; flex-wrap: wrap; gap: 14px; }
+.fila > div { flex: 1 1 220px; }
+
+/* ---------- Botones ---------- */
+.boton, button.boton {
+    display: inline-block;
+    background: var(--verde);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 1rem;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    margin-top: 16px;
+}
+
+.boton:hover { background: var(--verde-oscuro); }
+.boton-claro { background: #fff; color: var(--verde-oscuro); }
+.boton-claro:hover { background: #e8f3ee; }
+.boton-peligro { background: var(--rojo); margin-top: 0; padding: 6px 12px; }
+.boton-peligro:hover { background: #8d1d24; }
+.boton-chico { margin-top: 0; padding: 6px 12px; }
+
+/* ---------- Avisos ---------- */
+.aviso { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.aviso-ok { background: #e3f4ea; border: 1px solid #a8d8bb; color: #14513a; }
+.aviso-error { background: #fbe6e7; border: 1px solid #e5aeb1; color: #8d1d24; }
+.aviso-error ul { margin: 0; padding-left: 18px; }
+
+/* ---------- Tablas ---------- */
+.tabla-scroll { overflow-x: auto; }
+
+table { border-collapse: collapse; width: 100%; background: #fff; }
+th, td { border-bottom: 1px solid var(--borde); padding: 10px; text-align: left; vertical-align: top; }
+th { background: #eef5f1; color: var(--verde-oscuro); }
+tr:hover td { background: #fcfaf5; }
+td select { width: auto; display: inline-block; margin: 2px 0; padding: 5px; }
+
+/* ---------- Etiquetas de estado ---------- */
+.etiqueta { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .85rem; font-weight: 600; }
+.etiqueta-pendiente { background: #fdeccd; color: #8a5a00; }
+.etiqueta-recibida { background: #dbe9fb; color: #1d4e89; }
+.etiqueta-asignada { background: #ebdcf7; color: #5b2a86; }
+.etiqueta-entregada { background: #d9f1e2; color: #14513a; }
+
+/* ---------- Impacto ---------- */
+.cifras { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+
+.cifra {
+    flex: 1 1 200px;
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--rojo);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+}
+
+.cifra .numero { display: block; font-size: 2.4rem; font-weight: 700; color: var(--verde-oscuro); }
+
+.pie { text-align: center; color: var(--gris); padding: 20px; font-size: .9rem; }
