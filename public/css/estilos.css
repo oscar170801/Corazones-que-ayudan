@@ -162,3 +162,362 @@ td select { width: auto; display: inline-block; margin: 2px 0; padding: 5px; }
 .cifra .numero { display: block; font-size: 2.4rem; font-weight: 700; color: var(--verde-oscuro); }
 
 .pie { text-align: center; color: var(--gris); padding: 20px; font-size: .9rem; }
+
+
+/* =========================================================
+   TEMA NAVIDEÑO
+   ========================================================= */
+:root {
+    --dorado: #d4a73a;
+    --dorado-claro: #f3d27a;
+    --rojo-oscuro: #8d1d24;
+}
+
+body {
+    background-color: var(--crema);
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(179, 38, 46, .05) 0 2px, transparent 3px),
+        radial-gradient(circle at 70% 80%, rgba(31, 111, 80, .06) 0 2px, transparent 3px);
+    background-size: 60px 60px, 80px 80px;
+}
+
+h2, .encabezado .logo { font-family: "Playfair Display", Georgia, serif; }
+
+/* ---------- Encabezado ---------- */
+.encabezado {
+    background: linear-gradient(90deg, var(--verde-oscuro), var(--verde) 50%, var(--verde-oscuro));
+    position: relative;
+    z-index: 2;
+}
+
+.encabezado .estrella {
+    color: var(--dorado-claro);
+    display: inline-block;
+    text-shadow: 0 0 8px rgba(243, 210, 122, .8);
+    animation: brillo 2.5s ease-in-out infinite;
+}
+
+.menu a:hover, .menu button:hover { background: var(--rojo); }
+
+/* ---------- Guirnalda de luces ---------- */
+.luces {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 12px;
+    height: 30px;
+    background: linear-gradient(var(--rojo), var(--rojo-oscuro));
+    overflow: hidden;
+}
+
+.luces::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 4px;
+    height: 2px;
+    background: #2a1a12;
+}
+
+.luces span {
+    position: relative;
+    top: 6px;
+    width: 10px;
+    height: 15px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--c);
+    box-shadow: 0 2px 10px 2px var(--c);
+    animation: parpadeo 1.6s ease-in-out infinite;
+}
+
+.luces span::before {
+    content: "";
+    position: absolute;
+    top: -3px; left: 2px;
+    width: 6px; height: 4px;
+    border-radius: 2px;
+    background: #444;
+}
+
+.luces span:nth-child(4n+1) { --c: #ffd54f; }
+.luces span:nth-child(4n+2) { --c: #4fc3f7; animation-delay: .4s; }
+.luces span:nth-child(4n+3) { --c: #81c784; animation-delay: .8s; }
+.luces span:nth-child(4n+4) { --c: #ff8a80; animation-delay: 1.2s; }
+
+/* ---------- Nieve ---------- */
+.nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.nieve i {
+    position: absolute;
+    top: -12px;
+    left: var(--x);
+    width: var(--t);
+    height: var(--t);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 3px 1px rgba(110, 140, 170, .55);
+    border: 1px solid rgba(150, 175, 200, .5);
+    opacity: .9;
+    animation: caer var(--dur) linear infinite;
+    animation-delay: var(--ret);
+}
+
+.contenido, .pie { position: relative; z-index: 2; }
+
+/* ---------- Portada ---------- */
+.portada {
+    position: relative;
+    overflow: hidden;
+    padding: 70px 24px 48px;
+    background:
+        radial-gradient(circle at 15% 110%, rgba(255, 255, 255, .12) 0 30%, transparent 31%),
+        radial-gradient(circle at 85% 120%, rgba(255, 255, 255, .10) 0 28%, transparent 29%),
+        linear-gradient(135deg, var(--rojo) 0%, var(--rojo-oscuro) 100%);
+    border: 3px solid var(--dorado);
+    box-shadow: 0 8px 24px rgba(141, 29, 36, .25);
+}
+
+.portada h2 { font-size: 2.6rem; text-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.portada p { font-size: 1.15rem; }
+
+.sello {
+    display: inline-block;
+    background: var(--verde-oscuro);
+    color: var(--dorado-claro);
+    border: 1px solid var(--dorado);
+    border-radius: 999px;
+    padding: 4px 16px;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.esferas { position: absolute; inset: 0 0 auto 0; height: 0; }
+
+.esfera {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    width: 2px;
+    height: var(--largo);
+    background: rgba(243, 210, 122, .8);
+    transform-origin: top center;
+    animation: columpio 4s ease-in-out infinite;
+}
+
+.esfera::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: -13px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff8 0 4px, transparent 6px), var(--color);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .3);
+}
+
+.esfera-roja   { --color: #e53940; }
+.esfera-dorada { --color: var(--dorado); animation-delay: -1.3s; }
+.esfera-blanca { --color: #f1f1f1; animation-delay: -2.6s; }
+
+/* ---------- Botones ---------- */
+.boton { background: var(--verde); }
+.boton:hover { background: var(--rojo); }
+
+.boton-dorado {
+    background: linear-gradient(var(--dorado-claro), var(--dorado));
+    color: #5a3a00;
+    font-weight: 700;
+    padding: 12px 26px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    transition: transform .15s;
+}
+
+.boton-dorado:hover { background: #fff; color: var(--rojo-oscuro); transform: translateY(-2px); }
+
+/* ---------- Categorías ---------- */
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.categoria {
+    background: #fff;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--verde-oscuro);
+    transition: transform .15s, box-shadow .15s;
+}
+
+.categoria:hover { transform: translateY(-3px); box-shadow: 0 6px 14px rgba(0, 0, 0, .08); }
+.categoria .icono { display: block; font-size: 2rem; margin-bottom: 4px; }
+
+
+.cifra { border-top-color: var(--dorado); }
+
+/* ---------- Pie ---------- */
+.pie {
+    margin-top: 30px;
+    border-top: 6px solid transparent;
+    border-image: repeating-linear-gradient(90deg, var(--rojo) 0 20px, var(--verde) 20px 40px) 6;
+}
+
+.pie p { margin: 4px 0; }
+
+.pie-navidad {
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--rojo);
+}
+
+/* ---------- Animaciones ---------- */
+@keyframes caer {
+    to { transform: translate(var(--mov), 105vh); }
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .35; box-shadow: none; }
+}
+
+@keyframes brillo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes columpio {
+    0%, 100% { transform: rotate(4deg); }
+    50% { transform: rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nieve { display: none; }
+    .luces span, .esfera, .encabezado .estrella { animation: none; }
+}
+
+@media (max-width: 600px) {
+    .luces span:nth-child(2n) { display: none; }
+    .portada h2 { font-size: 2rem; }
+}
+
+/* =========================================================
+   PÁGINA DONAR (navideña)
+   ========================================================= */
+.banda-donar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+    border: 3px solid var(--dorado);
+    border-radius: 10px;
+    color: #fff;
+    padding: 20px 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(20, 81, 58, .2);
+}
+
+.banda-donar h2 { color: #fff; margin: 0; font-size: 1.8rem; }
+.banda-donar p { margin: 4px 0 0; opacity: .9; }
+.banda-icono { font-size: 3rem; animation: brillo 2.5s ease-in-out infinite; }
+
+.donar-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.opciones-categoria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.opcion { margin: 0; cursor: pointer; }
+.opcion input { position: absolute; opacity: 0; pointer-events: none; }
+
+.opcion > span {
+    display: block;
+    text-align: center;
+    padding: 12px 6px;
+    border: 2px solid var(--borde);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--verde-oscuro);
+    font-weight: 700;
+    transition: transform .15s, border-color .15s, background .15s;
+}
+
+.opcion-icono { display: block; font-size: 1.9rem; margin-bottom: 2px; }
+.opcion:hover > span { transform: translateY(-2px); border-color: var(--dorado); }
+
+.opcion input:checked + span {
+    border-color: var(--rojo);
+    background: #fdf0f0;
+    color: var(--rojo-oscuro);
+    box-shadow: 0 0 0 3px rgba(179, 38, 46, .15);
+}
+
+.opcion input:focus-visible + span { outline: 2px solid var(--verde); outline-offset: 2px; }
+
+label small { font-weight: 400; color: #8a8a8a; }
+input::placeholder { color: #aaa; }
+
+.panel-pasos { border-top: 4px solid var(--dorado); }
+.panel-pasos h3 { margin-top: 0; font-family: "Playfair Display", Georgia, serif; }
+
+.pasos { list-style: none; counter-reset: paso; padding: 0; margin: 0; }
+
+.pasos li {
+    counter-increment: paso;
+    position: relative;
+    padding: 0 0 14px 42px;
+}
+
+.pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    left: 0; top: -2px;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--rojo);
+    color: #fff;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.nota {
+    background: #fbf3dd;
+    border: 1px dashed var(--dorado);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: .92rem;
+    margin: 4px 0 0;
+}
+
+button.boton-dorado { background: linear-gradient(var(--dorado-claro), var(--dorado)); color: #5a3a00; }
+button.boton-dorado:hover { background: #fff; color: var(--rojo-oscuro); }
+
+@media (max-width: 760px) {
+    .donar-grid { grid-template-columns: 1fr; }
+    .opciones-categoria { grid-template-columns: repeat(2, 1fr); }
+    .banda-donar { padding: 16px; }
+    .banda-donar h2 { font-size: 1.4rem; }
+}
